@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuses to push a protected ref without a passing local receipt for that exact commit.
+protected=$(node -e "console.log(require('./ci-profile.json').protectedRefs.join(' '))") || exit 1
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  for p in $protected; do
+    if [ "$remote_ref" = "$p" ]; then
+      node local-verify.mjs check "$local_sha" || { echo "No passing local verification for $local_sha. Run: node local-verify.mjs run" >&2; exit 1; }
+    fi
+  done
+done
+exit 0

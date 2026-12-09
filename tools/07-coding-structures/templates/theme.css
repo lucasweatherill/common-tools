@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./tokens.css";   /* generated from the product's tokens.json: defines --ui-ink, --ui-surface, --ui-accent, ... */
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --color-ink: var(--ui-ink);
+  --color-copy: var(--ui-text);
+  --color-muted: var(--ui-muted);
+  --color-line: var(--ui-line);
+  --color-surface: var(--ui-surface);
+  --color-paper: var(--ui-paper);
+  --color-accent: var(--ui-accent);
+}
+
+/* Command palette (10) reads these four: map them once here. */
+:root {
+  --cp-surface: var(--ui-surface);
+  --cp-ink: var(--ui-ink);
+  --cp-muted: var(--ui-muted);
+  --cp-line: var(--ui-line);
+  --cp-accent-soft: var(--ui-accent-soft);
+}

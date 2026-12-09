@@ -1,0 +1,11 @@
+{
+  "tiers": {
+    "T0": ["dotnet build Project.slnx -c Release -warnaserror", "npm --prefix frontend run lint"],
+    "T1": ["dotnet test Project.slnx --filter Category!=Journey"],
+    "T2": ["dotnet test Project.slnx --filter Category=Journey"],
+    "T3": ["dotnet test Project.slnx", "npm --prefix frontend test"]
+  },
+  "prePush": ["T0", "T1", "T2"],
+  "protectedRefs": ["refs/heads/main"],
+  "docsOnlyPaths": ["*.md", "docs/*"]
+}

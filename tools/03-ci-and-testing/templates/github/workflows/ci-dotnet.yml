@@ -1,0 +1,55 @@
+# Template: .NET CI. Smoke tier only; the full suite runs locally (see README).
+# On adoption: pin each `uses:` to a full commit SHA and edit SOLUTION / SMOKE_FILTER.
+name: CI (.NET)
+on:
+  pull_request:
+    paths-ignore: ['**/*.md', 'docs/**']
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-dotnet-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  SOLUTION: Project.slnx
+  SMOKE_FILTER: 'Category=Smoke'
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Remove the services block if tests need no database.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+          POSTGRES_DB: ci_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci -d ci_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+      - run: dotnet restore "$SOLUTION"
+      - name: Fail on vulnerable packages
+        run: |
+          dotnet list "$SOLUTION" package --vulnerable --include-transitive 2>&1 | tee vuln.txt
+          ! grep -q "has the following vulnerable packages" vuln.txt
+      - run: dotnet build "$SOLUTION" -c Release --no-restore -warnaserror
+      - name: Smoke tests
+        env:
+          TEST_POSTGRES: Host=localhost;Port=5432;Username=ci;Password=ci-only-not-a-secret;Database=ci_test
+        run: dotnet test "$SOLUTION" -c Release --no-build --filter "$SMOKE_FILTER" --logger "trx;LogFileName=results.trx" --results-directory reports
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reports-${{ github.run_attempt }}, path: reports/, retention-days: 14, if-no-files-found: ignore }

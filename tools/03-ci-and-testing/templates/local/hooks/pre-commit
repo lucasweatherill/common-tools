@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fast checks only (seconds). Add formatter/lint for staged files and a secret scan here.
+if command -v gitleaks >/dev/null 2>&1; then gitleaks protect --staged --redact --no-banner || exit 1; fi
+exit 0
