@@ -2,7 +2,7 @@
 
 Forgiving in-browser search for any product: matches word starts as you type, forgives typos (words of 5+ letters), treats `approve`/`approved`/`approvals` alike, needs every word in any order, ignores filler words, weights fields, widens with synonym groups, and ranks an exact reference code first (`sfa04n02` finds `SFA04-N02`). `matchedOn` says which alias explained a match.
 
-Origin: generalised from the search kit built for Attesta (generic code only, no Attesta data or vocabulary). Thin layer over MiniSearch 7. English only; fine for up to a few thousand items; no network, storage or DOM access.
+Origin: generalised from a search kit built inside one product (generic code only, no product data or vocabulary). Thin layer over MiniSearch 7. English only; fine for up to a few thousand items; no network, storage or DOM access.
 
 ## Use
 ```ts
@@ -26,4 +26,4 @@ Empty query returns `[]`; what "no query" shows is the caller's decision. Visibi
 - `npm run typecheck && npm test` must pass before a change is adopted; each product reruns its own search tests after a ranking change.
 
 ## Status
-8 tests pass; typecheck clean. Migration note for Attesta: its `@attesta/search` can switch to this package by changing the import; the only API difference is that `COMMON_SYNONYMS` is now smaller (the compliance groups moved to `COMPLIANCE_SYNONYMS`).
+8 tests pass; typecheck clean. Migration note: a product with its own copy can switch to this package by changing the import; the only API difference is that `COMMON_SYNONYMS` is now smaller (the compliance groups moved to `COMPLIANCE_SYNONYMS`).
