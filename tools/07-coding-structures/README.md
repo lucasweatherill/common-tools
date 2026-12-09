@@ -2,17 +2,17 @@
 
 The preferred stack and layout for every project: **.NET 10 / C#, React 19, Tailwind CSS 4, Vite, TypeScript**, plus the shared-component plan. Generic guidance only; nothing here is copied from one project's data or details into another.
 
-## Baseline (measured across the repos on 2026-12-09)
-| Area | Standard | Where projects stand today |
-|---|---|---|
-| .NET | `net10.0`, SDK pinned in `global.json` (`rollForward: latestPatch`) | All six .NET projects already on net10.0 |
-| C# | `Nullable` enable, `ImplicitUsings` enable, `TreatWarningsAsErrors` true, `AnalysisLevel` latest, central package versions | AiGovernance has it all; GoalPlanning/Ballast/InsuranceMapping set only the framework, several GoalPlanning test projects turn nullable off |
-| React | 19.x | Attesta, InsuranceMapping, Manhwa on 19; **Ballast on 18** |
-| Tailwind | 4.x via `@tailwindcss/vite`, tokens in `@theme` | Attesta, InsuranceMapping, Manhwa on 4; **Ballast on 3 (postcss)**; GoalPlanning prototype uses the Tailwind CDN script/vendored build |
-| Language | TypeScript (`strict`, `noUncheckedIndexedAccess`) for new code | Manhwa, InsuranceMapping, search kit TS; Attesta frontend is JS (leave it, new files TS) |
-| Build/test | Vite 8, Vitest 5 | Attesta and the kits on both |
+## Baseline standard
+| Area | Standard |
+|---|---|
+| .NET | `net10.0`, SDK pinned in `global.json` (`rollForward: latestPatch`) |
+| C# | `Nullable` enable, `ImplicitUsings` enable, `TreatWarningsAsErrors` true, `AnalysisLevel` latest, central package versions |
+| React | 19.x |
+| Tailwind | 4.x via `@tailwindcss/vite`, tokens in `@theme` |
+| Language | TypeScript (`strict`, `noUncheckedIndexedAccess`) for new code; existing JavaScript can stay, new files TS |
+| Build/test | Vite 8, Vitest 5 |
 
-Migration order (cheap first): Ballast to React 19 + Tailwind 4; add the shared .NET props to GoalPlanning, Ballast, InsuranceMapping; raise nullable/warnings-as-errors per project when its warning count allows (do not flip it blind on a 4,700-line single-file simulator; agree an exception in that repo's instructions).
+Adoption: each project records where it stands against this table in its own `COMMON_TOOLS.md`, not here. Close gaps cheapest first (framework versions, then shared .NET props, then nullable and warnings-as-errors when a project's warning count allows). A project with a large legacy file may agree a documented exception in its own instructions.
 
 ## .NET conventions
 1. Use `templates/Directory.Build.props`, `Directory.Packages.props` (central versions, one place to bump) and `global.json` at the solution root.
@@ -33,14 +33,14 @@ Migration order (cheap first): Ballast to React 19 + Tailwind 4; add the shared 
 8. Tailwind templates: `templates/vite.config.ts`, `templates/tsconfig.base.json`.
 
 ## Proposed shared components (`@common/ui`, to be created)
-The Attesta suite UI package already contains a working, product-neutral set (Button, Input/Select/Textarea/Field, Card, Modal with focus management, Badge, Table/TableContainer, DateInput, Navigation, Menu, Toast/Notice/Loading/ErrorNotice/Empty, PageTitle, ask-dialog). Proposal, in priority order:
+A working, product-neutral set already exists in one product's UI package (Button, Input/Select/Textarea/Field, Card, Modal with focus management, Badge, Table/TableContainer, DateInput, Navigation, Menu, Toast/Notice/Loading/ErrorNotice/Empty, PageTitle, ask-dialog). Proposal, in priority order:
 
 | # | Component | Source | Work needed |
 |---|---|---|---|
-| 1 | Tokens + Tailwind theme + Inter font | Attesta suite UI | Rename variable prefix from product name to `--ui-*`, keep tokens as input per product |
-| 2 | Button, Input, Select, Textarea, Field | Attesta | Convert to TypeScript, drop legacy inline-style helpers |
-| 3 | Modal, Menu, Toast, Notice, Loading, ErrorNotice, Empty | Attesta | Same; add a11y tests |
-| 4 | Table, TableContainer, DateInput, Navigation | Attesta | Same |
+| 1 | Tokens + Tailwind theme + Inter font | existing UI package | Rename the variable prefix from the product name to `--ui-*`, keep tokens as input per product |
+| 2 | Button, Input, Select, Textarea, Field | existing UI package | Convert to TypeScript, drop legacy inline-style helpers |
+| 3 | Modal, Menu, Toast, Notice, Loading, ErrorNotice, Empty | existing UI package | Same; add a11y tests |
+| 4 | Table, TableContainer, DateInput, Navigation | existing UI package | Same |
 | 5 | Command palette (10) and Search (09) | done in this folder | Browser test in first adopter |
 | 6 | Voice/speech input, OCR upload (tools 05, 06) | other threads | Consume `@common/ui` Field and Notice |
 

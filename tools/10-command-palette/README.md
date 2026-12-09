@@ -23,7 +23,7 @@ const recents = useMemo(() => createRecents(localStorage, user.id), [user.id]);
 2. Every page reachable from the main navigation is a palette item; labels match the navigation labels exactly; common alternative names go in `aliases`.
 3. Records (clients, projects, plans) are searched only after 2+ characters and only from data the person already may read; never fetch on every keystroke without debounce.
 4. Theming via CSS variables `--cp-surface --cp-ink --cp-muted --cp-line --cp-accent-soft`, mapped from each product's brand tokens (see 07). No product-local palette component.
-5. No analytics or query logging by default. If a product learns from misses (Attesta does), that is product code and must not log the query text of other tenants.
+5. No analytics or query logging by default. If a product learns from misses, that is product code and must not log the query text of other tenants.
 
 ## Status
-Model and recents are unit-tested (7 tests, typecheck clean). The React component is typechecked but not yet browser-tested: adopt it first in one product and add a Playwright check there before relying on it. Attesta's existing palette (`CommandPalette.jsx`, ~320 lines with Attesta-specific sources) is the reference; migrating it means replacing its list/keyboard/render code with this component and keeping its sources as `PaletteItem` builders.
+Model and recents are unit-tested (7 tests, typecheck clean). The React component is typechecked but not yet browser-tested: adopt it first in one product and add a Playwright check there before relying on it. An existing product palette is the reference; migrating one means replacing its list/keyboard/render code with this component and keeping its sources as `PaletteItem` builders.
