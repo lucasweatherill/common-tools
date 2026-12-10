@@ -18,5 +18,6 @@ The shared library of preferred tools and approaches used across all projects. E
 | 08 | Small-model LLM integration | [tools/08-small-llms](tools/08-small-llms/README.md) | Draft | 2026-12-09 |
 | 09 | Search (GitHub-style) | [tools/09-search](tools/09-search/README.md) | Draft | 2026-12-09 |
 | 10 | Command palette | [tools/10-command-palette](tools/10-command-palette/README.md) | Draft | 2026-12-09 |
+| 11 | Presentation writing style (slide text) | [tools/11-presentation-writing-style](tools/11-presentation-writing-style/README.md) | v1 draft | 2026-12-10 |
 
 See [GUIDE.md](GUIDE.md) for how a project uses this library and [CONTRIBUTING.md](CONTRIBUTING.md) for how entries are added and kept current.
